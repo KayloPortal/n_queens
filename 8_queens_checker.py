@@ -29,11 +29,18 @@ table = [
 
 is_correct_answer = True
 
-for row in table:
-  if row.count(True) != 1:
+for i in range(8):
+  # Checking rows
+  if table[i].count(True) != 1:
     is_correct_answer = False
     break
-
-
-    
-      
+  count = 0
+  # Checking columns
+  for j in range (8):
+    if table[j][i] == True:
+      count += 1
+  if count != 1:
+    is_correct_answer = False  
+    break
+  # Checking Digonals
+  
