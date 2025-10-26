@@ -22,6 +22,17 @@ table = [
   [False, False, False, False, False, False, True, False]
 ]
 
+table = [
+  [True, False, False, False, False, False, False, False], 
+  [False, False, False, False, False, False, True, False], 
+  [False, False, False, False, True, False, False, False], 
+  [False, False, False, False, False, False, False, True], 
+  [False, True, False, False, False, False, False, False], 
+  [False, False, False, True, False, False, False, False], 
+  [False, False, False, False, False, True, False, False], 
+  [False, False, True, False, False, False, False, False]
+]
+
 # We know that for the problem to be solved and for the solution to be correct, in each row, column and
 # diagonal, there should only be one queen.
 
@@ -43,4 +54,16 @@ for i in range(8):
     is_correct_answer = False  
     break
   # Checking Digonals
+  changable_i = i
+  row = 0
+  count = 0
+  while(changable_i > 0):
+    if table[row][changable_i] == True:
+      count += 1
+    changable_i -= 1
+    row += 1
+  if count != 1:
+    is_correct_answer = False
+    break
   
+print(is_correct_answer)
